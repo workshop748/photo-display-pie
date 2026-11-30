@@ -1,11 +1,53 @@
 <!DOCTYPE html>
 <html>
+
 <head>
+    <meta charset="utf-8">
     <title>
         LSL photo display
     </title>
-</head>
-<body>
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            background: #000;
+            overflow: hidden;
+            cursor: none;
+        }
 
+        #photo {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            /* contain = scale to fit the whole image, letterbox with the black background */
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <img id="photo" alt="">
+
+    <script>
+        const PHOTOS = [
+            "images/photo1.jpg",
+            "images/photo2.jpg",
+            "images/photo3.jpg",
+        ];
+        const DISPLAY_SECONDS = 45; // R13 default
+
+        const img = document.getElementById("photo");
+        let index = 0;
+
+        function show() {
+            img.src = PHOTOS[index];
+            index = (index + 1) % PHOTOS.length;
+        }
+
+        show();
+        setInterval(show, DISPLAY_SECONDS * 1000);
+    </script>
 </body>
+
 </html>
